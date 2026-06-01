@@ -21,7 +21,12 @@ export async function POST(req: Request) {
     const valid = comparePassword(parsed.password, user.password);
     if (!valid) throw new UnauthorizedError("Invalid email or password");
 
-    const token = signToken({ id: user._id.toString(), email: user.email });
+    const token = signToken({
+      id: user._id.toString(),
+      email: user.email,
+      role: user.role,
+      businessId: user.businessId?.toString() ?? null,
+    });
     const safeUser = UserModel.sanitize(user);
 
     const cookieStore = await cookies();
