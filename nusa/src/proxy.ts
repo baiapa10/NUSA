@@ -32,6 +32,7 @@ export default function proxy(request: NextRequest) {
 
 	const selectedBusinessId = request.cookies.get("business_id")?.value;
 	const isSelectBusinessPage = pathname.startsWith("/select-business");
+	const isSelectBranchPage = pathname.startsWith("/select-branch");
 	const isDashboardRoute = pathname.startsWith("/dashboard");
 	const isOwner = payload?.role === "owner";
 
@@ -46,8 +47,7 @@ export default function proxy(request: NextRequest) {
 
 		return NextResponse.redirect(new URL("/login", request.url));
 	}
-
-	if (isSelectBusinessPage && !isOwner) {
+	if ((isSelectBusinessPage || isSelectBranchPage) && !isOwner) {
 		if (selectedBusinessId) {
 			return NextResponse.redirect(new URL(`/dashboard/${selectedBusinessId}`, request.url));
 		}

@@ -51,7 +51,10 @@ export default function Sidebar({ role }: SidebarProps) {
   const ownerItems = role === "owner" ? [
     {
       title: "Usaha",
-      items: [{ label: "Select Business", href: "/select-business" }],
+      items: [
+        { label: "Select Business", href: "/select-business" },
+        { label: "Select Branch", href: "/select-branch" },
+      ],
     },
   ] : [];
 
